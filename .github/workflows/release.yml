@@ -45,6 +45,12 @@ jobs:
           echo "value=$version" >> "$GITHUB_OUTPUT"
           echo "Releasing $version"
 
+      # Fail before tagging if any version file (above all manifest.json) does not carry the release version.
+      - name: Check every version file carries the release version
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: node scripts/check-version.mjs "$VERSION"
+
       - name: Commit the stamped files and tag them
         env:
           VERSION: ${{ steps.version.outputs.value }}
@@ -67,3 +73,13 @@ jobs:
         run: |
           gh release create "$VERSION" main.js manifest.json styles.css \
             --verify-tag --title "$VERSION" --generate-notes
+
+      # The manifest.json asset on the release is what Obsidian downloads: check that one, not the working copy.
+      - name: Check the published manifest.json carries the release version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          mkdir published
+          gh release download "$VERSION" --pattern manifest.json --dir published
+          node scripts/check-version.mjs "$VERSION" --dir published --manifest-only
