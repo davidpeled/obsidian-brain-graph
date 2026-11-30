@@ -11,10 +11,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the release tags, for the version gate
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      # manifest.json, package.json, package-lock.json and versions.json must carry the same version. In a pull
+      # request that version must also be above the latest release tag, so the merge releases it as written and
+      # main's manifest.json (which Obsidian reads to notice updates) equals the latest release.
+      # Fix with `npm run version:next`. After the merge the release tags this version, so main only checks agreement.
+      - name: Version files agree
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then npm run check:version; else node scripts/check-version.mjs --aligned; fi
       - run: npm ci
       # Obsidian's review rules and the layering, with no warnings allowed.
       - run: npm run lint
