@@ -1,9 +1,11 @@
 // Chooses the next release version and stamps it into the version files.
-//   node scripts/bump-version.mjs [--dir <repo>] <existing tag>...
+//   node scripts/bump-version.mjs [--dir <repo>] [--git-tags | <existing tag>...]
+// (--git-tags reads the existing tags from git: `npm run version:next` uses it to stamp the next version in a PR.)
 // - No tags yet: releases the manifest's version as written.
 // - The manifest version is newer than every tag (someone bumped minor/major by hand): releases it as written.
 // - Otherwise: the highest tag with its patch number + 1.
 // Writes manifest.json, package.json, package-lock.json and versions.json, and prints the version.
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -24,7 +26,8 @@ const write = (name, data) => writeFileSync(file(name), `${JSON.stringify(data, 
 
 const manifest = read("manifest.json");
 if (!SEMVER.test(manifest.version)) throw new Error(`manifest.json version "${manifest.version}" must be x.y.z`);
-const latest = args.filter((t) => SEMVER.test(t)).sort(compare).at(-1);
+const tags = args.includes("--git-tags") ? execFileSync("git", ["tag", "--list"], { cwd: root, encoding: "utf8" }).split(/\s+/) : args;
+const latest = tags.filter((t) => SEMVER.test(t)).sort(compare).at(-1);
 
 let version = manifest.version;
 if (latest && compare(manifest.version, latest) <= 0) {

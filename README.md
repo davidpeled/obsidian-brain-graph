@@ -117,6 +117,12 @@ npm run deploy -- /path/to/vault       # real copy of main.js, manifest.json, st
 
 Both enable **PARA Brain** in the vault's `community-plugins.json`. With the link, `npm run dev` rebuilds straight into the vault; toggle the plugin off and on in Obsidian to load the change. Use the copy when the vault is synced to other devices, since a synced symlink points nowhere there.
 
+### Releases
+
+Every push to `main` runs lint, tests and the build, then tags the next version and publishes a GitHub release with `main.js`, `manifest.json` and `styles.css` (see `.github/workflows/release.yml`). `scripts/bump-version.mjs` picks the version: the one in `manifest.json` when it is above the latest tag, otherwise the latest tag's patch + 1. `scripts/check-version.mjs` checks before tagging that every version file carries it, and after publishing that the released `manifest.json` does.
+
+Every pull request must carry the version it will release. Obsidian looks for updates by reading `manifest.json` on `main`, so `main` has to equal the latest release. CI runs `npm run check:version`, which fails the PR when `manifest.json`, `package.json`, `package-lock.json` and `versions.json` disagree, or when their version is not above the latest release tag. Run `npm run version:next` to stamp the next patch version into all four files, and commit them. `src/release.spec.ts` tests both scripts.
+
 ## Roadmap
 
 ### Goal: mobile support
