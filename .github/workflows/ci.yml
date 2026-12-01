@@ -26,6 +26,9 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           if [ "$EVENT" = pull_request ]; then npm run check:version; else node scripts/check-version.mjs --aligned; fi
+      # CHANGELOG.md must have an entry for the version in manifest.json, so a version change ships with its notes.
+      - name: Changelog has an entry for the version
+        run: npm run check:changelog
       - run: npm ci
       # Obsidian's review rules and the layering, with no warnings allowed.
       - run: npm run lint

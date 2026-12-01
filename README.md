@@ -123,6 +123,8 @@ Every push to `main` runs lint, tests and the build, then tags the next version 
 
 Every pull request must carry the version it will release. Obsidian looks for updates by reading `manifest.json` on `main`, so `main` has to equal the latest release. CI runs `npm run check:version`, which fails the PR when `manifest.json`, `package.json`, `package-lock.json` and `versions.json` disagree, or when their version is not above the latest release tag. Run `npm run version:next` to stamp the next patch version into all four files, and commit them. `src/release.spec.ts` tests both scripts.
 
+CI also runs `npm run check:changelog`, which fails when `CHANGELOG.md` has no entry (a `## [x.y.z]` heading with text under it) for the version in `manifest.json`. Add the entry in the same pull request as the bump.
+
 ## Roadmap
 
 ### Goal: mobile support

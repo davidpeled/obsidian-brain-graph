@@ -1,9 +1,10 @@
 {
   "name": "obsidian-para-brain",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Obsidian plugin: your vault's graph as a living brain of neurons, with PARA folders mapped to cortical lobes.",
   "main": "main.js",
   "scripts": {
+    "check:changelog": "node scripts/check-changelog.mjs",
     "start": "node demo/serve.mjs",
     "dev": "node esbuild.config.mjs",
     "build": "tsc -noEmit -skipLibCheck && vitest run && node esbuild.config.mjs production",
