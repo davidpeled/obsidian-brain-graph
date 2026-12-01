@@ -10,6 +10,7 @@ Every merge to `main` publishes the next patch release, so each version below li
 
 ### Added
 - `CHANGELOG.md`, built from the merged pull request history.
+- CI check `npm run check:changelog`: a pull request fails when `CHANGELOG.md` has no entry for the version in `manifest.json`.
 
 ## [0.1.7] - 2026-11-30
 
