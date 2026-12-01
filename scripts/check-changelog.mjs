@@ -23,7 +23,7 @@ if (!existsSync(at("CHANGELOG.md"))) {
 }
 
 const lines = readFileSync(at("CHANGELOG.md"), "utf8").split(/\r?\n/);
-const escaped = version.replace(/\./g, "\\.");
+const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const heading = new RegExp(`^##\\s+\\[?${escaped}\\]?(\\s|$)`);
 const start = lines.findIndex((l) => heading.test(l));
 if (start < 0) {
