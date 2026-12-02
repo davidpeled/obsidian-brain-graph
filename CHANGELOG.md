@@ -6,6 +6,11 @@ Every merge to `main` publishes the next patch release, so each version below li
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-02
+
+### Added
+- `.github/dependabot.yml`: weekly npm updates (minor and patch grouped) and monthly GitHub Actions updates (#11).
+
 ## [0.1.8] - 2026-12-01
 
 ### Added
