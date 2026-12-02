@@ -24,7 +24,7 @@
   "author": "David Peled",
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^22.13.0",
+    "@types/node": "^26.6.11",
     "@types/three": "^0.169.0",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
