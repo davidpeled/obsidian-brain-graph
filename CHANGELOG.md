@@ -6,6 +6,12 @@ Every merge to `main` publishes the next patch release, so each version below li
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-16
+
+### Changed
+- Dependencies: obsidian 1.14.4 → 1.16.0, eslint 10.16 → 10.17, typescript-eslint 8.74 → 8.75, @types/node 22 → 26.
+- Replaces Dependabot PRs #23 and #24 (one release instead of two).
+
 ## [0.1.10] - 2026-12-02
 
 ### Changed
