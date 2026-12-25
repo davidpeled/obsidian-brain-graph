@@ -6,6 +6,11 @@ Every merge to `main` publishes the next patch release, so each version below li
 
 ## [Unreleased]
 
+## [0.1.13] - 2026-12-25
+
+### Changed
+- Dependencies: typescript-eslint 8.75 → 8.76 (#26).
+
 ## [0.1.12] - 2026-12-16
 
 ### Changed
