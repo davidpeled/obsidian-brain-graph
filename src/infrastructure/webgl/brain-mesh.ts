@@ -88,12 +88,12 @@ function bilinear(map: Float32Array, x: number, y: number): number {
 }
 
 /**
- * Marching cubes emits a triangle soup (3 vertices per triangle). Neighbouring
- * cubes compute bit-identical shared-edge vertices, so an exact numeric key on
- * the quantised position merges them — much faster than three's generic,
+ * Marching cubes emits an indexed mesh, but vertices of different grid edges can
+ * land on the same point (where the surface passes through a grid corner). An exact
+ * numeric key on the quantised position merges them — much faster than three's generic,
  * string-keyed mergeVertices. Positions are mapped from the cube to brain units.
  */
-function indexSoup(local: Float32Array, normals: Float32Array, count: number): BufferGeometry {
+function weldMesh(local: Float32Array, normals: Float32Array, source: Uint16Array | Uint32Array, count: number): BufferGeometry {
   const Q = 1 << 17; // quantisation steps across [-1, 1]
   const key = (i: number) =>
     Math.round((local[i] + 1) * (Q / 2)) + Math.round((local[i + 1] + 1) * (Q / 2)) * (Q + 1) + Math.round((local[i + 2] + 1) * (Q / 2)) * (Q + 1) * (Q + 1);
@@ -102,7 +102,7 @@ function indexSoup(local: Float32Array, normals: Float32Array, count: number): B
   const pos: number[] = [];
   const nrm: number[] = [];
   for (let v = 0; v < count; v++) {
-    const i = v * 3;
+    const i = source[v] * 3;
     const k = key(i);
     let id = seen.get(k);
     if (id === undefined) {
@@ -151,7 +151,7 @@ export function brainSurface(resolution: number = SHELL_RESOLUTION.desktop): Bra
   }
   mc.update();
 
-  const geometry = indexSoup(mc.positionArray, mc.normalArray, mc.count);
+  const geometry = weldMesh(mc.positionArray, mc.normalArray, mc.indexArray, mc.geometry.drawRange.count);
   mc.geometry.dispose();
   (mc.material as MeshBasicMaterial).dispose();
 
