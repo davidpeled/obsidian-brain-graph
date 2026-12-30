@@ -6,6 +6,11 @@ Every merge to `main` publishes the next patch release, so each version below li
 
 ## [Unreleased]
 
+## [0.1.15] - 2026-12-30
+
+### Security
+- Development dependency minimatch updated to 11.0.31 (GHSA-p9q2-3w37-w9wr). The plugin itself does not include it.
+
 ## [0.1.14] - 2026-12-30
 
 ### Changed
