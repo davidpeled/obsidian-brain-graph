@@ -25,7 +25,7 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@types/three": "^0.188.0",
+    "@types/three": "^0.187.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-plugin-obsidianmd": "^0.6.0",
@@ -37,7 +37,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "three": "^0.188.0"
+    "three": "^0.187.0"
   },
   "overrides": {
     "@microsoft/eslint-plugin-sdl": {
