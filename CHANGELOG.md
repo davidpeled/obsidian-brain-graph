@@ -6,6 +6,11 @@ Every merge to `main` publishes the next patch release, so each version below li
 
 ## [Unreleased]
 
+## [0.1.14] - 2026-12-30
+
+### Changed
+- Dependencies: three and @types/three 0.187 → 0.188, globals 17.15.0 → 17.15.1, typescript-eslint 8.76 → 8.77 (#28).
+
 ## [0.1.13] - 2026-12-25
 
 ### Changed
